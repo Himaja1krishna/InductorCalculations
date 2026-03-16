@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}Inputs - Inductor Design Tool{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div id="selection-banner" class="hidden mb-4 p-3 bg-teal-50 border border-teal-200 rounded-lg text-sm text-gray-700 flex items-center justify-between flex-wrap gap-2">
+        <span>Configuration: <strong id="selection-summary"></strong></span>
+        <a href="/" class="text-[#00A388] font-medium hover:underline">Change</a>
+    </div>
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">Step 1: Base Inputs</h1>
+        <p class="text-gray-500 mt-1">Enter electrical and thermal parameters. These become fixed once submitted.</p>
+    </div>
+
+    <div id="form-errors" class="hidden mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm"></div>
+
+    <form id="base-inputs-form" autocomplete="off">
+        <!-- Electrical Inputs -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+            <h2 class="text-lg font-semibold text-gray-700 mb-4 pb-2 border-b border-gray-100">Electrical Inputs</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <input type="hidden" id="user_id" value="{{ electrical_defaults.user_id }}">
+
+                <div>
+                    <label class="form-label" for="project_name">Project Name</label>
+                    <input class="input-field" type="text" id="project_name" value="{{ electrical_defaults.project_name }}">
+                </div>
+                <div>
+                    <label class="form-label" for="inductance">Inductance (uH)</label>
+                    <input class="input-field" type="number" step="any" id="inductance" value="{{ electrical_defaults.inductance }}">
+                </div>
+                <div>
+                    <label class="form-label" for="irms">Irms (A)</label>
+                    <input class="input-field" type="number" step="any" id="irms" value="{{ electrical_defaults.irms }}">
+                </div>
+                <div>
+                    <label class="form-label" for="frequency">Frequency (Hz)</label>
+                    <input class="input-field" type="number" step="any" id="frequency" value="{{ electrical_defaults.frequency }}">
+                </div>
+                <div>
+                    <label class="form-label" for="short_term_peak_current">Short Term Peak Current (A)</label>
+                    <input class="input-field" type="number" step="any" id="short_term_peak_current" value="{{ electrical_defaults.short_term_peak_current }}">
+                </div>
+                <div>
+                    <label class="form-label" for="continuous_peak_current">Continuous Peak Current (A)</label>
+                    <input class="input-field" type="number" step="any" id="continuous_peak_current" value="{{ electrical_defaults.continuous_peak_current }}">
+                </div>
+                <div>
+                    <label class="form-label" for="peak_to_peak_ripple_current">Peak to Peak Ripple Current (A)</label>
+                    <input class="input-field" type="number" step="any" id="peak_to_peak_ripple_current" value="{{ electrical_defaults.peak_to_peak_ripple_current }}">
+                </div>
+                <div>
+                    <label class="form-label" for="max_operating_voltage">Max Operating Voltage (V)</label>
+                    <input class="input-field" type="number" step="any" id="max_operating_voltage" value="{{ electrical_defaults.max_operating_voltage }}">
+                </div>
+                <div>
+                    <label class="form-label" for="insulation_type">Insulation Type</label>
+                    <select class="input-field" id="insulation_type">
+                        <option value="Enamel" {% if electrical_defaults.insulation_type == 'Enamel' %}selected{% endif %}>Enamel</option>
+                        <option value="EGC" {% if electrical_defaults.insulation_type == 'EGC' %}selected{% endif %}>EGC</option>
+                        <option value="Nomex" {% if electrical_defaults.insulation_type == 'Nomex' %}selected{% endif %}>Nomex</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="isolation_test_voltage">Isolation Test Voltage (kV)</label>
+                    <input class="input-field" type="number" step="any" id="isolation_test_voltage" value="{{ electrical_defaults.isolation_test_voltage }}">
+                </div>
+                <div>
+                    <label class="form-label" for="termination_type">Termination Type</label>
+                    <select class="input-field" id="termination_type">
+                        <option value="Straight Busbar" {% if electrical_defaults.termination_type == 'Straight Busbar' %}selected{% endif %}>Straight Busbar</option>
+                        <option value="L-Shaped Busbar" {% if electrical_defaults.termination_type == 'L-Shaped Busbar' %}selected{% endif %}>L-Shaped Busbar</option>
+                        <option value="Wire Lead" {% if electrical_defaults.termination_type == 'Wire Lead' %}selected{% endif %}>Wire Lead</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="lug_type">Lug Type</label>
+                    <input class="input-field" type="text" id="lug_type" value="{{ electrical_defaults.lug_type }}">
+                </div>
+                <div>
+                    <label class="form-label" for="over_voltage_category">Over Voltage Category</label>
+                    <select class="input-field" id="over_voltage_category">
+                        <option value="OV1" {% if electrical_defaults.over_voltage_category == 'OV1' %}selected{% endif %}>OV1</option>
+                        <option value="OV2" {% if electrical_defaults.over_voltage_category == 'OV2' %}selected{% endif %}>OV2</option>
+                        <option value="OV3" {% if electrical_defaults.over_voltage_category == 'OV3' %}selected{% endif %}>OV3</option>
+                        <option value="OV4" {% if electrical_defaults.over_voltage_category == 'OV4' %}selected{% endif %}>OV4</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="pollution_degree">Pollution Degree</label>
+                    <select class="input-field" id="pollution_degree">
+                        <option value="PD1" {% if electrical_defaults.pollution_degree == 'PD1' %}selected{% endif %}>PD1</option>
+                        <option value="PD2" {% if electrical_defaults.pollution_degree == 'PD2' %}selected{% endif %}>PD2</option>
+                        <option value="PD3" {% if electrical_defaults.pollution_degree == 'PD3' %}selected{% endif %}>PD3</option>
+                        <option value="PD3A" {% if electrical_defaults.pollution_degree == 'PD3A' %}selected{% endif %}>PD3A</option>
+                        <option value="PD4" {% if electrical_defaults.pollution_degree == 'PD4' %}selected{% endif %}>PD4</option>
+                        <option value="PD4A" {% if electrical_defaults.pollution_degree == 'PD4A' %}selected{% endif %}>PD4A</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="material_group">Material Group</label>
+                    <select class="input-field" id="material_group">
+                        <option value="MG1" {% if electrical_defaults.material_group == 'MG1' %}selected{% endif %}>MG1</option>
+                        <option value="MG2" {% if electrical_defaults.material_group == 'MG2' %}selected{% endif %}>MG2</option>
+                        <option value="MG3" {% if electrical_defaults.material_group == 'MG3' %}selected{% endif %}>MG3</option>
+                        <option value="MG3A" {% if electrical_defaults.material_group == 'MG3A' %}selected{% endif %}>MG3A</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="corner_angle_code">Corner Angle Code</label>
+                    <input class="input-field" type="text" id="corner_angle_code" value="{{ electrical_defaults.corner_angle_code }}">
+                </div>
+            </div>
+        </div>
+
+        <!-- Thermal Inputs (fixed) -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+            <h2 class="text-lg font-semibold text-gray-700 mb-4 pb-2 border-b border-gray-100">Thermal Inputs</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                    <label class="form-label" for="air_flow">Air Flow (m/s)</label>
+                    <input class="input-field" type="number" step="any" id="air_flow" value="{{ thermal_defaults.air_flow }}">
+                </div>
+                <div>
+                    <label class="form-label" for="max_allow_surface_temp">Max Surface Temp (C)</label>
+                    <input class="input-field" type="number" step="any" id="max_allow_surface_temp" value="{{ thermal_defaults.max_allow_surface_temp }}">
+                </div>
+                <div>
+                    <label class="form-label" for="cooling_method">Cooling Method</label>
+                    <select class="input-field" id="cooling_method">
+                        <option value="Natural Convection" {% if thermal_defaults.cooling_method == 'Natural Convection' %}selected{% endif %}>Natural Convection</option>
+                        <option value="Forced Convection" {% if thermal_defaults.cooling_method == 'Forced Convection' %}selected{% endif %}>Forced Convection</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="mounting_arrangement">Mounting Arrangement</label>
+                    <select class="input-field" id="mounting_arrangement">
+                        <option value="Vertical" {% if thermal_defaults.mounting_arrangement == 'Vertical' %}selected{% endif %}>Vertical</option>
+                        <option value="Horizontal" {% if thermal_defaults.mounting_arrangement == 'Horizontal' %}selected{% endif %}>Horizontal</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label" for="air_flow_direction">Air Flow Direction</label>
+                    <select class="input-field" id="air_flow_direction">
+                        <option value="D1" {% if thermal_defaults.air_flow_direction == 'D1' %}selected{% endif %}>D1</option>
+                        <option value="D2" {% if thermal_defaults.air_flow_direction == 'D2' %}selected{% endif %}>D2</option>
+                        <option value="D3" {% if thermal_defaults.air_flow_direction == 'D3' %}selected{% endif %}>D3</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-end">
+            <button type="submit" id="submit-btn" class="btn-primary">
+                Save &amp; Continue to Design
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/base_inputs.js"></script>
+{% endblock %}

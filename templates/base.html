@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Inductor Design Tool{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', 'Roboto', system-ui, -apple-system, sans-serif; color: #374151; }
+        /* Labels: bold, high-contrast dark gray */
+        .label-text { font-weight: 600; color: #374151; text-align: left; }
+        .input-field {
+            width: 100%;
+            padding: 0.625rem 0.75rem;
+            font-size: 1rem;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            color: #000000;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #00A388;
+            box-shadow: 0 0 0 2px rgba(0, 163, 136, 0.2);
+        }
+        .input-field::placeholder { color: #9ca3af; }
+        .input-field:read-only { background: #f3f4f6; color: #4b5563; cursor: not-allowed; }
+        /* Primary CTA: teal #00A388, 8px radius, hover, shadow */
+        .btn-primary {
+            background: #00A388;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0.625rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 163, 136, 0.25);
+            transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: #008f76;
+            box-shadow: 0 4px 12px rgba(0, 163, 136, 0.35);
+        }
+        .btn-primary:focus { outline: none; box-shadow: 0 0 0 3px rgba(0, 163, 136, 0.35); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        /* Secondary button – same style, slightly muted */
+        .btn-secondary {
+            background: #059669;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0.625rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+        .btn-secondary:hover:not(:disabled) {
+            background: #047857;
+            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+        }
+        .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+        /* Cards: 8px radius, soft drop shadow */
+        .glass-card, .result-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+        .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+            cursor: pointer;
+            user-select: none;
+        }
+        .result-table { width: 100%; font-size: 0.875rem; border-collapse: collapse; }
+        .result-table td { padding: 0.5rem 0.75rem; }
+        .result-table tbody tr:nth-child(even) { background: #f9fafb; }
+        /* Result area: visually distinct (e.g. light teal tint) */
+        .result-value-cell { background: #f0fdf9; color: #000; font-weight: 500; text-align: right; }
+        .result-table tbody tr:nth-child(even) .result-value-cell { background: #ecfdf5; }
+        .hidden { display: none !important; }
+        .text-muted { color: #6b7280; }
+        .form-label { display: block; font-weight: 600; color: #374151; text-align: left; margin-bottom: 0.25rem; font-size: 0.875rem; }
+    </style>
+    {% block head %}{% endblock %}
+    <script src="/static/js/selection_store.js"></script>
+</head>
+<body class="bg-gray-100 min-h-screen" style="background-color: #f3f4f6;">
+    <nav class="bg-white shadow-sm border-b border-gray-200" style="box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/" class="text-xl font-bold text-gray-800" style="color: #374151;">Inductor Design Tool</a>
+            <div class="flex gap-6 text-sm font-medium">
+                <a href="/" class="label-text hover:opacity-80 transition-opacity">Home</a>
+                <a href="/inputs" class="label-text hover:opacity-80 transition-opacity">Inputs</a>
+                <a href="/design" class="label-text hover:opacity-80 transition-opacity">Design</a>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
